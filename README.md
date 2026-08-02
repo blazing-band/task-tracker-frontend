@@ -50,36 +50,6 @@ src/
 Каждый API-вызов вынесен в `src/api/*`, поэтому добавление нового эндпоинта или
 смена контракта не требует правок в компонентах — меняется только слой API.
 
-## Важные несоответствия с текущим бэкендом
-
-1. ~~`RequestAuthDto.username`~~ — **решено.** Форма регистрации теперь
-   содержит настоящее поле `username`, отправляется как есть
-   (`src/api/authApi.js`, `register()`). Форма входа по-прежнему без
-   username в UI — туда прозрачно подставляется `username = email`, как и
-   раньше.
-
-   **Осталось на бэкенде:** `UserDto` содержит только `{ id, email }`.
-   Чтобы шапка приложения могла показывать `username` (а не откатываться на
-   email), нужно добавить поле `username` в `UserDto` и прокинуть его из
-   `UserService.createUser` / `getInfo`. До этого момента фронтенд сам
-   определяет: `user.username || user.email` (см. `Header.jsx`).
-
-2. ~~`PATCH /tasks/edit` через `@RequestParam RequestTaskDto dto`~~ —
-   **решено** после того, как на бэке заменили на `@RequestBody`.
-   `editTask()` в `src/api/tasksApi.js` теперь шлёт `taskId` query-параметром,
-   а `{ name, text }` — JSON-телом.
-
-3. **Базовый путь контроллеров** — `AuthController`, `UserController`,
-   `TaskController` замаплены на `/auth`, `/user`, `/tasks` (без `/api`), а
-   `SecurityConfig` пускает без авторизации `/api/auth/**` и логаутит на
-   `/api/auth/sign-out`. Предположил, что у приложения есть общий
-   context-path `/api` (`server.servlet.context-path=/api` в
-   `application.properties`), поэтому в `public/config.js` стоит
-   `API_PREFIX: "/api"`. Если это не так — поставьте там `""`.
-4. **CORS** — если фронтенд и бэкенд будут на разных портах/доменах в проде,
-   на бэкенде нужен `CorsConfigurationSource` с `allowCredentials(true)` и
-   явным списком origin (браузер не отправит cookie сессии без этого).
-
 ## Поведение UI
 
 - Ошибки регистрации/входа показываются под конкретными полями формы, если
