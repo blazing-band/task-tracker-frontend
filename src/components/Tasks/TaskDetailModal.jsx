@@ -3,6 +3,7 @@ import Modal from "../common/Modal.jsx";
 import { useDebouncedCallback } from "../../hooks/useDebouncedCallback.js";
 import { isDone } from "../../hooks/useTasks.js";
 import { ApiError } from "../../api/httpClient.js";
+import { formatTimestamp } from "../../utils/formatDate.js";
 
 const DEBOUNCE_MS = (window.APP_CONFIG || {}).AUTOSAVE_DEBOUNCE_MS ?? 600;
 
@@ -116,6 +117,10 @@ export default function TaskDetailModal({ task, onClose, onToggle, onSave, onDel
         <input type="checkbox" checked={done} disabled={toggling} onChange={handleToggle} />
         <span>Задача сделана</span>
       </label>
+
+      {done && task.timestamp ? (
+          <p className="task-done-at">Отмечено выполненной: {formatTimestamp(task.timestamp)}</p>
+      ) : null}
     </Modal>
   );
 }

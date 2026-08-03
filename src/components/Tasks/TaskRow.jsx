@@ -1,4 +1,5 @@
 import { isDone } from "../../hooks/useTasks.js";
+import { formatTimestamp } from "../../utils/formatDate.js";
 
 export default function TaskRow({ task, index, onOpen, onToggle }) {
     const done = isDone(task);
@@ -21,6 +22,9 @@ export default function TaskRow({ task, index, onOpen, onToggle }) {
           {done ? "✓" : ""}
         </span>
                 <span className="task-row__name">{task.name}</span>
+                {done && task.timestamp ? (
+                    <span className="task-row__hint">{formatTimestamp(task.timestamp)}</span>
+                ) : null}
                 {task.text ? <span className="task-row__hint">описание есть</span> : null}
             </button>
         </li>
