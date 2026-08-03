@@ -36,7 +36,12 @@ export async function request(path, { method = "GET", body, params } = {}) {
     response = await fetch(url, {
       method,
       credentials: cfg.WITH_CREDENTIALS === false ? "same-origin" : "include",
-      headers: body !== undefined ? { "Content-Type": "application/json" } : undefined,
+      headers: {
+        ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
+        ...(localStorage.getItem("token")
+            ? { Authorization: `Bearer ${localStorage.getItem("token")}` }
+            : {}),
+      },
       body: body !== undefined ? JSON.stringify(body) : undefined,
     });
   } catch (networkError) {

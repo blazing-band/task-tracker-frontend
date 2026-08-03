@@ -3,11 +3,20 @@ import { request } from "./httpClient";
 const EP = (window.APP_CONFIG || {}).ENDPOINTS || {};
 
 
-export function login({ email, password }) {
+/*export function login({ email, password }) {
   return request(EP.LOGIN || "/auth/login", {
     method: "POST",
     body: { email: email, password },
   });
+}*/
+
+export async function login(credentials) {
+  const data = await request(EP.LOGIN, {
+    method: "POST",
+    body: credentials
+  });
+  localStorage.setItem("token", data.token);
+  return data;
 }
 
 
