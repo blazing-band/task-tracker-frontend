@@ -33,15 +33,17 @@ export function AuthProvider({ children }) {
   }, []);
 
   const login = useCallback(async (credentials) => {
-    const loggedInUser = await apiLogin(credentials);
-    setUser(loggedInUser);
-    return loggedInUser;
+    await apiLogin(credentials);
+    const currentUser = await fetchCurrentUser();
+    setUser(currentUser);
+    return currentUser;
   }, []);
 
   const register = useCallback(async (credentials) => {
-    const createdUser = await apiRegister(credentials);
-    setUser(createdUser);
-    return createdUser;
+    await apiRegister(credentials);
+    const currentUser = await fetchCurrentUser();
+    setUser(currentUser);
+    return currentUser;
   }, []);
 
   const logout = useCallback(async () => {

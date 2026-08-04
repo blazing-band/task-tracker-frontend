@@ -20,7 +20,7 @@ window.APP_CONFIG = {
   // рефакторить/переименовывать, не трогая компоненты фронтенда.
   ENDPOINTS: {
     LOGIN: "/auth/login",
-    LOGOUT: "/auth/sign-out",
+    LOGOUT: "/auth/logout",
     REGISTER: "/user",
     CURRENT_USER: "/user",
     TASKS: "/tasks",
@@ -30,7 +30,7 @@ window.APP_CONFIG = {
   // Сессия Spring Security держится на cookie (JSESSIONID), поэтому
   // fetch должен слать credentials. Если когда-нибудь перейдёте на
   // JWT в заголовке — этот флаг можно использовать иначе.
-  WITH_CREDENTIALS: true,
+  WITH_CREDENTIALS: false,
 
   // Значения enum Status на бэкенде для "сделано" / "не сделано".
   // Поменяйте здесь, если названия enum-констант на бэкенде другие.
