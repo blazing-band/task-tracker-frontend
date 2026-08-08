@@ -30,6 +30,8 @@ export default function AuthModal({ mode, onClose, onSwitchMode }) {
   const [fieldErrors, setFieldErrors] = useState({});
   const [formError, setFormError] = useState(null);
   const [submitting, setSubmitting] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showRepeatPassword, setShowRepeatPassword] = useState(false);
 
   const copy = MODES[mode];
   const isRegister = mode === "register";
@@ -124,38 +126,64 @@ export default function AuthModal({ mode, onClose, onSwitchMode }) {
 
         <div className={`field ${fieldErrors.password ? "has-error" : ""}`}>
           <label htmlFor="auth-password">Пароль</label>
-          <input
-            id="auth-password"
-            type="password"
-            autoComplete={isRegister ? "new-password" : "current-password"}
-            value={password}
-            onChange={(e) => {
-              setPassword(e.target.value);
-              clearFieldError("password");
-            }}
-          />
+          <div className="field__input-wrap">
+            <input
+                id="auth-password"
+                type={showPassword ? "text" : "password"}
+                autoComplete={isRegister ? "new-password" : "current-password"}
+                value={password}
+                onChange={(e) => {
+                  setPassword(e.target.value);
+                  clearFieldError("password");
+                }}
+            />
+            {password ? (
+                <button
+                    type="button"
+                    className="field__toggle-visibility"
+                    tabIndex={-1}
+                    onClick={() => setShowPassword((s) => !s)}
+                    aria-label={showPassword ? "Скрыть пароль" : "Показать пароль"}
+                >
+                  {showPassword ? "Скрыть" : "Показать"}
+                </button>
+            ) : null}
+          </div>
           {fieldErrors.password ? (
-            <span className="field-error">{fieldErrors.password}</span>
+              <span className="field-error">{fieldErrors.password}</span>
           ) : null}
         </div>
 
         {isRegister ? (
-          <div className={`field ${fieldErrors.repeatPassword ? "has-error" : ""}`}>
-            <label htmlFor="auth-repeat-password">Повторите пароль</label>
-            <input
-              id="auth-repeat-password"
-              type="password"
-              autoComplete="new-password"
-              value={repeatPassword}
-              onChange={(e) => {
-                setRepeatPassword(e.target.value);
-                clearFieldError("repeatPassword");
-              }}
-            />
-            {fieldErrors.repeatPassword ? (
-              <span className="field-error">{fieldErrors.repeatPassword}</span>
-            ) : null}
-          </div>
+            <div className={`field ${fieldErrors.repeatPassword ? "has-error" : ""}`}>
+              <label htmlFor="auth-repeat-password">Повторите пароль</label>
+              <div className="field__input-wrap">
+                <input
+                    id="auth-repeat-password"
+                    type={showRepeatPassword ? "text" : "password"}
+                    autoComplete="new-password"
+                    value={repeatPassword}
+                    onChange={(e) => {
+                      setRepeatPassword(e.target.value);
+                      clearFieldError("repeatPassword");
+                    }}
+                />
+                {repeatPassword ? (
+                    <button
+                        type="button"
+                        className="field__toggle-visibility"
+                        tabIndex={-1}
+                        onClick={() => setShowRepeatPassword((s) => !s)}
+                        aria-label={showRepeatPassword ? "Скрыть пароль" : "Показать пароль"}
+                    >
+                      {showRepeatPassword ? "Скрыть" : "Показать"}
+                    </button>
+                ) : null}
+              </div>
+              {fieldErrors.repeatPassword ? (
+                  <span className="field-error">{fieldErrors.repeatPassword}</span>
+              ) : null}
+            </div>
         ) : null}
 
         <button type="submit" className="btn btn-primary btn-block" disabled={submitting}>

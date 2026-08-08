@@ -15,3 +15,29 @@
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+
+.field__input-wrap {
+  position: relative;
+}
+
+.field__input-wrap input {
+  width: 100%;
+  padding-right: 76px;
+}
+
+.field__toggle-visibility {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 8px;
+}
+
+.field__toggle-visibility:hover {
+  text-decoration: underline;
+}

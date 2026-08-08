@@ -38,6 +38,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
+  position: relative;
 }
 
 .app-header__avatar {
@@ -52,6 +53,48 @@
   font-family: var(--font-mono);
   font-size: 12px;
   color: var(--accent);
+  cursor: pointer;
+  padding: 0;
+}
+
+.app-header__avatar:hover {
+  border-color: var(--text-dim);
+}
+.app-header__popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  min-width: 220px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  z-index: 30;
+}
+
+.app-header__popover-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  padding: 4px 0;
+}
+
+.app-header__popover-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-faint);
+  flex-shrink: 0;
+}
+
+.app-header__popover-value {
+  font-size: 13px;
+  color: var(--text);
+  word-break: break-all;
+  text-align: right;
 }
 
 .app-header__email {
