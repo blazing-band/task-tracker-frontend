@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Header from "./components/Header/Header.jsx";
 import AuthModal from "./components/Auth/AuthModal.jsx";
 import TaskComposer from "./components/Tasks/TaskComposer.jsx";
@@ -10,8 +10,18 @@ import { useTasks } from "./hooks/useTasks.js";
 import "./components/Tasks/Tasks.css";
 
 export default function App() {
-  const { user, initializing } = useAuth();
+  const { user, initializing, sessionExpired, clearSessionExpired } = useAuth();
   const [authMode, setAuthMode] = useState(null); // "login" | "register" | null
+
+  // Refresh-токен протух — возвращаем на регистрацию.
+  useEffect(() => {
+    if (sessionExpired) {
+      setSelectedTaskId(null);
+      setDraftTaskName(null);
+      setAuthMode("register");
+      clearSessionExpired();
+    }
+  }, [sessionExpired, clearSessionExpired]);
   const [selectedTaskId, setSelectedTaskId] = useState(null);
   const [draftTaskName, setDraftTaskName] = useState(null); // строка -> открыть модалку создания
 

@@ -19,17 +19,17 @@ window.APP_CONFIG = {
   // Пути эндпоинтов. Вынесены отдельно, чтобы бэкенд можно было
   // рефакторить/переименовывать, не трогая компоненты фронтенда.
   ENDPOINTS: {
-    LOGIN: "/auth/login",
-    LOGOUT: "/auth/logout",
+    LOGIN: "/session",          // POST
+    LOGOUT: "/session",         // DELETE
+    REFRESH: "/session/refresh", // POST, refresh_token берётся из cookie
     REGISTER: "/user",
     CURRENT_USER: "/user",
     TASKS: "/tasks",
     TASK_EDIT: "/tasks/edit",
   },
 
-  // Сессия Spring Security держится на cookie (JSESSIONID), поэтому
-  // fetch должен слать credentials. Если когда-нибудь перейдёте на
-  // JWT в заголовке — этот флаг можно использовать иначе.
+  // Access/refresh JWT лежат в httpOnly-cookie. false = credentials "same-origin"
+  // (достаточно, когда API идёт через тот же хост/прокси), true = "include" (другой домен).
   WITH_CREDENTIALS: false,
 
   // Значения enum Status на бэкенде для "сделано" / "не сделано".

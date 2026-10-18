@@ -1,18 +1,36 @@
-import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import {
   fetchCurrentUser,
   login as apiLogin,
   register as apiRegister,
   logout as apiLogout,
 } from "../api/authApi";
+import { onSessionExpired } from "../api/httpClient";
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [initializing, setInitializing] = useState(true);
+  const [sessionExpired, setSessionExpired] = useState(false);
+  const userRef = useRef(null);
+  userRef.current = user;
+
+  // Refresh-токен протух: сбрасываем пользователя. Флаг поднимаем, только если
+  // сессия была — гость на первой загрузке тоже получает 401, но это не "истекло".
+  useEffect(
+    () =>
+      onSessionExpired(() => {
+        if (userRef.current) setSessionExpired(true);
+        setUser(null);
+      }),
+    []
+  );
+
+  const clearSessionExpired = useCallback(() => setSessionExpired(false), []);
 
   // При загрузке приложения проверяем, есть ли активная сессия (cookie).
+  // Если access протух, httpClient сам попробует refresh.
   // 401 здесь — ожидаемый, обычный случай "пользователь не залогинен",
   // а не ошибка, которую нужно показывать.
   useEffect(() => {
@@ -34,6 +52,7 @@ export function AuthProvider({ children }) {
 
   const login = useCallback(async (credentials) => {
     await apiLogin(credentials);
+    setSessionExpired(false);
     const currentUser = await fetchCurrentUser();
     setUser(currentUser);
     return currentUser;
@@ -41,6 +60,7 @@ export function AuthProvider({ children }) {
 
   const register = useCallback(async (credentials) => {
     await apiRegister(credentials);
+    setSessionExpired(false);
     const currentUser = await fetchCurrentUser();
     setUser(currentUser);
     return currentUser;
@@ -55,7 +75,7 @@ export function AuthProvider({ children }) {
   }, []);
 
   return (
-    <AuthContext.Provider value={{ user, initializing, login, register, logout }}>
+    <AuthContext.Provider value={{ user, initializing, sessionExpired, clearSessionExpired, login, register, logout }}>
       {children}
     </AuthContext.Provider>
   );

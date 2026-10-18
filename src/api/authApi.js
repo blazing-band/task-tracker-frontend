@@ -2,39 +2,27 @@ import { request } from "./httpClient";
 
 const EP = (window.APP_CONFIG || {}).ENDPOINTS || {};
 
+// Токены бэкенд кладёт в httpOnly-cookie, поэтому здесь их не читаем и не храним.
+// skipRefresh: 401 на логине — это "неверный пароль", а не протухший access.
 
-/*export function login({ email, password }) {
-  return request(EP.LOGIN || "/auth/login", {
-    method: "POST", // надо почитать в чём отличие ({ email, password }) от (credentials)
-    body: { email: email, password },
-  });
-}*/
-
-export async function login(credentials) {
-  const data = await request(EP.LOGIN, {
-    method: "POST",
-    body: credentials
-  });
-  localStorage.setItem("token", data.token);
-  return data;
-}
-
-
-export async function register(credentials) {
-  const data = await request(EP.REGISTER || "/user", {
+export function login(credentials) {
+  return request(EP.LOGIN || "/session", {
     method: "POST",
     body: credentials,
+    skipRefresh: true,
   });
-  localStorage.setItem("token", data.token);
-  return data;
 }
 
-export async function logout() {
-  try {
-    await request(EP.LOGOUT || "/auth/sign-out", { method: "POST" });
-  } finally {
-    localStorage.removeItem("token");
-  }
+export function register(credentials) {
+  return request(EP.REGISTER || "/user", {
+    method: "POST",
+    body: credentials,
+    skipRefresh: true,
+  });
+}
+
+export function logout() {
+  return request(EP.LOGOUT || "/session", { method: "DELETE", skipRefresh: true });
 }
 
 export function fetchCurrentUser() {
